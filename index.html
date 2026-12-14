@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>멍냥꿀팁 · 영상 속 강아지·고양이 꿀템 모음</title>
+<meta name="description" content="멍냥꿀팁 영상에서 소개한 강아지·고양이 꿀템을 영상 번호로 한눈에 모아둔 페이지입니다.">
+<meta name="theme-color" content="#FFF6F2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+<style>
+  :root{
+    --bg:#FFF6F2;
+    --card:#FFFFFF;
+    --ink:#2B2320;
+    --sub:#8A7C75;
+    --line:#F0E3DC;
+    --accent:#E86A7C;
+    --accent-soft:#FFEDF0;
+    --radius:18px;
+    --shadow:0 6px 20px rgba(120,80,60,.08), 0 1px 3px rgba(120,80,60,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(8px + env(safe-area-inset-bottom));
+  }
+  a{color:inherit}
+
+  /* ── 고정 헤더 + 공정위 고지 ───────────────── */
+  .topbar{position:sticky; top:0; z-index:20; backdrop-filter:saturate(140%) blur(10px); background:rgba(255,246,242,.94); border-bottom:1px solid var(--line)}
+  .head{max-width:720px; margin:0 auto; padding:14px 16px 10px}
+  .brand{display:flex; align-items:center; gap:8px; font-size:21px; font-weight:800; letter-spacing:-.4px}
+  .brand span.paw{font-size:22px}
+  .sub{margin:2px 0 0 2px; font-size:13px; color:var(--sub)}
+  .notice{
+    max-width:720px; margin:0 auto; padding:7px 16px calc(7px + env(safe-area-inset-bottom));
+    font-size:11.5px; line-height:1.45; color:#7A6A63;
+  }
+  .notice b{color:var(--accent); font-weight:700}
+  .notice-wrap{border-top:1px dashed var(--line); background:#FFF1EC}
+
+  /* ── 검색 + 탭 ─────────────────────────────── */
+  .wrap{max-width:720px; margin:0 auto; padding:14px 16px 28px}
+  .search{position:relative}
+  .search input{
+    width:100%; padding:13px 42px 13px 16px; font-size:15px; color:var(--ink);
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    outline:none; box-shadow:var(--shadow); transition:border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder{color:#B5A69F}
+  .search input:focus{border-color:#F3B6C0; box-shadow:0 0 0 4px rgba(232,106,124,.12)}
+  .search .ico{position:absolute; right:15px; top:50%; transform:translateY(-50%); font-size:16px; color:#C9B8B1; pointer-events:none}
+  .search .clear{
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    width:24px; height:24px; border:0; border-radius:50%; background:#F1E4DE;
+    color:#8A7C75; font-size:13px; line-height:1; cursor:pointer; display:none;
+  }
+  .search .clear.on{display:block}
+
+  .tabs{display:flex; gap:8px; overflow-x:auto; padding:12px 2px 4px; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto; padding:8px 15px; font-size:13.5px; font-weight:600; color:#7A6A63;
+    background:var(--card); border:1px solid var(--line); border-radius:999px;
+    cursor:pointer; white-space:nowrap; transition:.15s;
+  }
+  .tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 4px 12px rgba(232,106,124,.28)}
+
+  .count{margin:14px 2px 10px; font-size:12.5px; color:var(--sub)}
+  .count b{color:var(--ink)}
+
+  /* ── 상품 카드 ─────────────────────────────── */
+  .grid{display:grid; grid-template-columns:1fr; gap:14px}
+  @media(min-width:560px){ .grid{grid-template-columns:1fr 1fr} }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+    animation:up .35s ease both;
+  }
+  @keyframes up{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  .thumb{position:relative; display:block; background:#F7EFEA; aspect-ratio:1/1; overflow:hidden}
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .badges{position:absolute; left:10px; top:10px; display:flex; gap:6px; flex-wrap:wrap}
+  .badge{
+    padding:4px 9px; font-size:11.5px; font-weight:800; border-radius:999px;
+    background:rgba(43,35,32,.82); color:#fff; letter-spacing:.2px; backdrop-filter:blur(4px);
+  }
+  .badge.ep{background:rgba(232,106,124,.95)}
+  .badge.cat{background:rgba(255,255,255,.92); color:#6B5A52}
+
+  .body{padding:13px 14px 14px; display:flex; flex-direction:column; gap:8px; flex:1}
+  .title{margin:0; font-size:15px; font-weight:700; letter-spacing:-.2px; line-height:1.38}
+  .summary{margin:0; font-size:12.5px; color:var(--sub); line-height:1.45}
+  .price{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; margin-top:auto}
+  .price .now{font-size:17px; font-weight:800; letter-spacing:-.3px}
+  .price .was{font-size:12px; color:#B5A69F; text-decoration:line-through}
+  .price .rate{margin-left:auto; font-size:11.5px; color:#9A8B84}
+  .price .rate b{color:#F0A020; font-weight:700}
+
+  .cta{
+    display:flex; align-items:center; justify-content:center; gap:6px;
+    margin-top:2px; padding:11px 14px; border-radius:12px;
+    background:var(--accent); color:#fff; font-size:14px; font-weight:800;
+    text-decoration:none; transition:.15s;
+  }
+  .cta:active{transform:scale(.985); background:#DB5769}
+
+  .empty{padding:44px 10px; text-align:center; color:var(--sub); font-size:14px}
+  .empty .e{display:block; font-size:30px; margin-bottom:8px}
+
+  footer{max-width:720px; margin:0 auto; padding:18px 16px calc(26px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); color:#A2948D; font-size:11.5px; line-height:1.6}
+  footer .fl{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px}
+  footer a{color:#8A7C75; text-decoration:none; border-bottom:1px solid #EADDD6}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="head">
+    <div class="brand"><span class="paw">🐾</span> 멍냥꿀팁</div>
+    <div class="sub">영상 속 강아지·고양이 꿀템 모음</div>
+  </div>
+  <div class="notice-wrap">
+    <div class="notice"><b>알림</b> · 이 페이지의 제휴 링크를 통해 구매 시 일정 수수료를 제공받을 수 있습니다.</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="search">
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="영상 번호(#05) · 제품명 · 키워드로 검색">
+    <span class="ico">🔍</span>
+    <button class="clear" id="clear" aria-label="검색어 지우기">✕</button>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
+
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="empty" id="empty" hidden><span class="e">🐶</span>조건에 맞는 상품이 아직 없어요.</div>
+</main>
+
+<footer>
+  <div class="fl">
+    <a href="https://www.youtube.com/@meongnyangtip" target="_blank" rel="noopener noreferrer">유튜브</a>
+    <a href="https://www.instagram.com/meongnyangtip" target="_blank" rel="noopener noreferrer">인스타그램</a>
+    <a href="https://www.tiktok.com/@meongnyangtip" target="_blank" rel="noopener noreferrer">틱톡</a>
+  </div>
+  <div>이 페이지의 제휴 링크를 통해 구매 시 일정 수수료를 제공받을 수 있습니다. 가격·재고·배송 조건은 판매처 페이지 기준이며 달라질 수 있습니다.</div>
+  <div style="margin-top:6px">© 2026 멍냥꿀팁</div>
+</footer>
+
+<script>
+/* ────────────────────────────────────────────────────────────
+   새 에피소드 추가: 아래 PRODUCTS 배열에 객체 1개만 추가하면 끝.
+   (영상 번호 ep 기준 최신순 자동 정렬)
+   ──────────────────────────────────────────────────────────── */
+const PRODUCTS = [
+  {
+    ep: 5,
+    cats: ["강아지", "겨울·산책"],
+    title: "[울리] 몽셸 패딩 하네스 올인원 (7size · 4colors)",
+    price: "45,900원",
+    wasPrice: "55,900원",
+    rating: "4.8",
+    reviews: 235,
+    img: "assets/ep05.png",
+    summary: "D링 하네스 겸용 · 아몬드/크림로즈/스카이블루/브라우니",
+    store: "오늘의집",
+    link: "https://ozip.me/RcaOd3l?af",
+    keywords: "패딩 하네스 올인원 강아지 옷 겨울 산책 겨울옷 애견 패딩조끼 울리 몽셸"
+  }
+];
+
+const TABS = ["전체", "강아지", "고양이", "겨울·산책"];
+const $grid = document.getElementById("grid");
+const $count = document.getElementById("count");
+const $empty = document.getElementById("empty");
+const $q = document.getElementById("q");
+const $clear = document.getElementById("clear");
+const $tabs = document.getElementById("tabs");
+
+let activeTab = "전체";
+let query = "";
+
+/* 탭 렌더 */
+TABS.forEach(name => {
+  const b = document.createElement("button");
+  b.className = "tab";
+  b.type = "button";
+  b.setAttribute("role", "tab");
+  b.textContent = name;
+  b.setAttribute("aria-selected", String(name === activeTab));
+  b.addEventListener("click", () => {
+    activeTab = name;
+    [...$tabs.children].forEach(el => el.setAttribute("aria-selected", String(el.textContent === name)));
+    render();
+  });
+  $tabs.appendChild(b);
+});
+
+/* 검색어 정규화: '#05' '05' '5' 모두 매칭 */
+function normalize(s){ return (s || "").toLowerCase().replace(/\s+/g, ""); }
+
+function matches(p, q){
+  if (!q) return true;
+  const epNum = String(p.ep).padStart(2, "0");
+  const hay = normalize([
+    "#0" + p.ep, "#" + epNum, epNum, String(p.ep),
+    p.title, p.summary, p.cats.join(""), p.store, p.keywords, p.price
+  ].join(" "));
+  return hay.includes(q);
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render(){
+  const q = normalize(query);
+  const list = PRODUCTS
+    .filter(p => activeTab === "전체" || p.cats.includes(activeTab))
+    .filter(p => matches(p, q))
+    .sort((a, b) => b.ep - a.ep);
+
+  $count.innerHTML = "상품 <b>" + list.length + "</b>개" + (activeTab !== "전체" ? " · " + esc(activeTab) : "");
+  $empty.hidden = list.length > 0;
+  $grid.innerHTML = list.map(p => {
+    const epNum = String(p.ep).padStart(2, "0");
+    const cats = p.cats.map(c => '<span class="badge cat">' + esc(c) + "</span>").join("");
+    return `
+      <article class="card">
+        <a class="thumb" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.title)} 상품 페이지 열기">
+          <img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">
+          <div class="badges">
+            <span class="badge ep">#${epNum}</span>
+            ${cats}
+          </div>
+        </a>
+        <div class="body">
+          <h2 class="title">${esc(p.title)}</h2>
+          <p class="summary">${esc(p.summary)}</p>
+          <div class="price">
+            <span class="now">${esc(p.price)}</span>
+            ${p.wasPrice ? '<span class="was">' + esc(p.wasPrice) + "</span>" : ""}
+            ${p.reviews ? '<span class="rate"><b>★ ' + esc(p.rating) + "</b> 리뷰 " + p.reviews + "</span>" : ""}
+          </div>
+          <a class="cta" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.store)}에서 보기 →</a>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+$q.addEventListener("input", e => {
+  query = e.target.value;
+  $clear.classList.toggle("on", query.length > 0);
+  render();
+});
+$clear.addEventListener("click", () => {
+  $q.value = ""; query = ""; $clear.classList.remove("on"); $q.focus(); render();
+});
+
+render();
+</script>
+</body>
+</html>
