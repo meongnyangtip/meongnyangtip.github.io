@@ -10,7 +10,7 @@
 <meta property="og:description" content="영상에서 소개한 강아지·고양이 꿀템을 영상 번호로 한눈에 모아봤어요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://meongnyangtip.github.io/">
-<meta property="og:image" content="https://meongnyangtip.github.io/assets/ep05.png">
+<meta property="og:image" content="https://meongnyangtip.github.io/assets/ep08_1.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
 <style>
@@ -180,10 +180,35 @@ const PRODUCTS = [
     store: "오늘의집",
     link: "https://ozip.me/RcaOd3l?af",
     keywords: "패딩 하네스 올인원 강아지 옷 겨울 산책 겨울옷 애견 패딩조끼 울리 몽셸"
+  },
+  {
+    ep: 8,
+    code: "08-1",
+    cats: ["강아지", "겨울·산책"],
+    title: "[칠시] 강아지 포근포우 겨울 부츠",
+    price: "23,900원",
+    wasPrice: "35,900원",
+    img: "assets/ep08_1.png",
+    summary: "도심·눈길용 · 염화칼슘 차단 털 안감 · 미끄럼 방지 밑창 (4족 세트)",
+    store: "오늘의집",
+    link: "https://ozip.me/qQLeLtq?af",
+    keywords: "강아지 신발 겨울 부츠 포근포우 칠시 방한 염화칼슘 제설제 눈길 산책 부츠"
+  },
+  {
+    ep: 8,
+    code: "08-2",
+    cats: ["강아지", "캠핑·야외"],
+    title: "[리프러프] RIFRUF 아폴로 1 부츠",
+    price: "132,000원",
+    img: "assets/ep08_2.png",
+    summary: "캠핑·거친 야외용 · 100% 방수 캔버스 · 100% 고무 아웃솔 (4개 1세트)",
+    store: "꾸울마켓",
+    link: "https://kkoulmarket.com/product/rifruf_apollo",
+    keywords: "리프러프 아폴로 RIFRUF 강아지 신발 캠핑 방수 부츠 고무 아웃솔 야외"
   }
 ];
 
-const TABS = ["전체", "강아지", "고양이", "겨울·산책"];
+const TABS = ["전체", "강아지", "고양이", "겨울·산책", "캠핑·야외"];
 const $grid = document.getElementById("grid");
 const $count = document.getElementById("count");
 const $empty = document.getElementById("empty");
@@ -216,8 +241,9 @@ function normalize(s){ return (s || "").toLowerCase().replace(/\s+/g, ""); }
 function matches(p, q){
   if (!q) return true;
   const epNum = String(p.ep).padStart(2, "0");
+  const code = p.code || epNum;
   const hay = normalize([
-    "#0" + p.ep, "#" + epNum, epNum, String(p.ep),
+    "#" + code, "#0" + p.ep, "#" + epNum, epNum, String(p.ep),
     p.title, p.summary, p.cats.join(""), p.store, p.keywords, p.price
   ].join(" "));
   return hay.includes(q);
@@ -238,13 +264,14 @@ function render(){
   $empty.hidden = list.length > 0;
   $grid.innerHTML = list.map(p => {
     const epNum = String(p.ep).padStart(2, "0");
+    const code = p.code || epNum;
     const cats = p.cats.map(c => '<span class="badge cat">' + esc(c) + "</span>").join("");
     return `
       <article class="card">
         <a class="thumb" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.title)} 상품 페이지 열기">
           <img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">
           <div class="badges">
-            <span class="badge ep">#${epNum}</span>
+            <span class="badge ep">#${code}</span>
             ${cats}
           </div>
         </a>
